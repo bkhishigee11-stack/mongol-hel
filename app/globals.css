@@ -1,0 +1,96 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* =============================================================
+   Загварын өнгөний хувьсагчид (RGB тоог зайгаар тусгаарлан бичнэ)
+   Уран зохиолын хичээлд тохирсон дулаан, тайван өнгө
+   ============================================================= */
+
+:root {
+  /* Цаас — уншиж болох дулаан суурь */
+  --parchment-50: 253 250 244;
+  --parchment-100: 249 243 231;
+  --parchment-200: 240 228 205;
+  --parchment-300: 224 208 176;
+
+  /* Тал — тайван, ноён цэнхэр-ногоон өнгө */
+  --steppe-100: 226 235 232;
+  --steppe-200: 194 214 209;
+  --steppe-300: 148 184 178;
+  --steppe-400: 96 143 137;
+  --steppe-500: 60 106 100;
+
+  /* Шавар — дулаан улаавтар */
+  --clay-200: 236 199 175;
+  --clay-300: 214 161 128;
+  --clay-400: 184 118 78;
+  --clay-500: 145 82 44;
+
+  /* Тэнгэр */
+  --sky-100: 224 236 245;
+  --sky-200: 192 216 235;
+  --sky-300: 148 187 218;
+
+  /* Бэх — гол текстийн өнгө */
+  --ink-600: 87 74 62;
+  --ink-700: 60 50 40;
+  --ink-800: 38 30 22;
+}
+
+@layer base {
+  html {
+    -webkit-font-smoothing: antialiased;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    @apply bg-parchment-50 text-ink-800 font-body;
+  }
+
+  h1, h2, h3, h4 {
+    @apply font-display;
+  }
+}
+
+@layer components {
+  .card {
+    @apply bg-white/85 backdrop-blur rounded-soft shadow-card
+           border border-parchment-200 p-6;
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2
+           bg-steppe-500 hover:bg-steppe-400 active:scale-95
+           text-white font-semibold px-5 py-2.5 rounded-soft
+           shadow-card transition-all disabled:opacity-60 disabled:cursor-not-allowed;
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2
+           bg-white hover:bg-parchment-100 text-ink-700 font-semibold
+           px-5 py-2.5 rounded-soft border border-parchment-200 transition-all;
+  }
+
+  .btn-ghost {
+    @apply inline-flex items-center justify-center gap-2
+           text-ink-600 hover:text-ink-800 hover:bg-parchment-100
+           font-semibold px-4 py-2 rounded-soft transition-colors;
+  }
+
+  .input {
+    @apply w-full px-4 py-2.5 rounded-soft border border-parchment-300
+           bg-white focus:border-steppe-400 focus:ring-2 focus:ring-steppe-200
+           focus:outline-none placeholder:text-ink-600/40 transition-colors;
+  }
+
+  .chip {
+    @apply inline-flex items-center gap-1 px-3 py-1
+           text-xs font-semibold rounded-pill;
+  }
+
+  /* Уран зохиолын иш татсан текст */
+  .prose-passage {
+    @apply text-ink-700 leading-relaxed font-display italic;
+  }
+}
